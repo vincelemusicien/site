@@ -1,6 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { birthdayCourses, birthdayCategories } from '../data/anniversaire42';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+const originals: Record<string,string> = {
+  "Mixage Rapide": "/images/catalogue/mixage-rapide.webp",
+  "Comprendre l'EQ": "/images/pass/course-eq.png",
+  "Comprendre la Compression": "/images/catalogue/compression.webp",
+  "Mastering Maison": "/images/pass/course-mastering.png",
+  "Plugin Mastery": "/images/pass/plugin-mastery.png",
+  "Philo du Mix": "https://d1yei2z3i6k35z.cloudfront.net/103694/696a9c338f619_philomix_16_9.png",
+  "Prêt à Mixer": "https://d1yei2z3i6k35z.cloudfront.net/103694/6abbe0d2bca476.20148155_PAM-packshot_16_9.png",
+  "Mix en Session": "https://d1yei2z3i6k35z.cloudfront.net/103694/6aeb4c01235d81.19696267_mix-en-session-packshot.png",
+  "La méthode PMER": "/images/pass/course-pmer.png",
+  "Arrangements MAO": "/images/catalogue/arrangements-mao.webp",
+  "Écouter comme un Producer": "https://d1yei2z3i6k35z.cloudfront.net/103694/6a6b29cfc69c80.17242357_packshot-produit-ecouter-comme-un-producteur.png",
+  "Fondations MAO": "/images/pass/course-fmao.png",
+  "Synthèse sonore facile": "/images/catalogue/synthese-sonore.webp",
+  "Étincelle": "/images/pass/etincelle.png",
+  "Melody Maker": "/images/catalogue/melody-maker.webp",
+  "Le défi Songwriting": "/images/catalogue/defi-songwriting.webp",
+  "Songwriting Mastery": "/images/catalogue/songwriting-mastery.webp",
+  "Finish Line": "/images/pass/finishline.png",
+  "L'art de finir": "/images/pass/art-de-finir.png",
+  "Logic Pro Secrets": "/images/pass/logic-pro-training.webp",
+  "Smart Tools Logic": "/images/pass/smart-tools-logic.webp",
+  "Logic Pro pour iPad, le guide vidéo": "https://d1yei2z3i6k35z.cloudfront.net/103694/696aa0819203c_logicipad_16_9.png",
+  "Musicien Productif": "/images/catalogue/musicien-productif.webp",
+  "Workflow Efficace": "/images/catalogue/workflow-efficace.webp",
+  "Réussir sa sortie digitale": "/images/catalogue/sortie-digitale.webp",
+  "Les 7 emails pour vendre sa musique": "/images/catalogue/7-emails.webp"
+};
+const sources=import.meta.glob<{default:ImageMetadata}>('../../public/images/**/*.{png,webp}',{eager:true});
+const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.entries(originals).map(async ([title,path])=>{
+ const src=sources['../../public'+path]?.default;
+ return [title,src?(await getImage({src,width:320,format:'webp',quality:83})).src:path];
+})));
 ---
 <BaseLayout title="Le Noël du home-studiste | Le Musicien" description="Deux ou quatre formations de musique à choisir pour toi ou à offrir. Bon de Noël à imprimer." noindex={true}>
 <div id="noel">
@@ -15,9 +50,13 @@ import { birthdayCourses, birthdayCategories } from '../data/anniversaire42';
 <p class="date">Jusqu’au dimanche 27 décembre à 23 h 59, heure de Paris</p>
 <div class="pair">
 <article><b>LE DUO</b><h2>2 formations <em>59 €</em></h2>
+<div class="samples" aria-hidden="true">{["Arrangements MAO","Finish Line"].map(title=><img src={pics[title]} alt="" width="150" height="100" decoding="async"/>)}</div>
+<small class="examples">Exemple de sélection · à toi de choisir</small>
 <p>29,50 € par cours. De quoi faire avancer un morceau qui traîne sur ton disque dur.</p>
 <a class="cta" data-buy="2" hidden>Je prends le duo</a></article>
 <article><b>LE QUATUOR</b><h2>4 formations <em>99 €</em></h2>
+<div class="samples" aria-hidden="true">{["Fondations MAO","La méthode PMER","Mixage Rapide","Mastering Maison"].map(title=><img src={pics[title]} alt="" width="150" height="100" decoding="async"/>)}</div>
+<small class="examples">Exemple de sélection · à toi de choisir</small>
 <p>24,75 € par cours. De la première idée jusqu’au master, compose ton parcours.</p>
 <a class="cta" data-buy="4" hidden>Je prends le quatuor</a></article>
 </div>
@@ -54,7 +93,10 @@ import { birthdayCourses, birthdayCategories } from '../data/anniversaire42';
 </section>
 <section id="catalogue"><b>À LA CARTE</b><h2>Compose ton pack</h2>
 <p>Tu peux mélanger les catégories. Coche les cours qui te tentent pour préparer ton message après achat.</p>
-{birthdayCategories.filter(c=>c.id!=='all').map(cat=><details><summary>{cat.label}</summary>{birthdayCourses.filter(c=>c.category===cat.id).map(c=><label class="course"><input type="checkbox" value={c.title}/><span><strong>{c.title}</strong><br/>{c.description} {c.note}</span></label>)}</details>)}
+{birthdayCategories.filter(c=>c.id!=='all').map(cat=><details><summary>{cat.label}</summary>{birthdayCourses.filter(c=>c.category===cat.id).map(c=><label class="course"><input type="checkbox" value={c.title}/>
+<span class="mini" aria-hidden="true">
+{pics[c.title] ? <img src={pics[c.title]} alt="" width="144" height="96" loading="lazy" decoding="async" /> : <span class="sleeve">{c.category==='logic'?'Logic Pro X':'7 piliers'}</span>}
+</span><span><strong>{c.title}</strong><br/>{c.description} {c.note}</span></label>)}</details>)}
 <div class="recap"><strong id="count" aria-live="polite">Aucune formation sélectionnée</strong><a href="#vente">Voir les packs ↑</a></div>
 </section>
 <section id="choix"><b>APRÈS TA COMMANDE</b><h2>Envoie-moi tes choix</h2>
@@ -92,6 +134,7 @@ import { birthdayCourses, birthdayCategories } from '../data/anniversaire42';
  refresh();setInterval(refresh,15000);
  $('format').onchange=()=>{$('qty').textContent=$('format').value};
  $('print').onclick=()=>window.print();
+ document.querySelectorAll('#noel .mini img').forEach(img=>{const hide=()=>img.parentElement.hidden=true;img.addEventListener('error',hide);if(img.complete&&!img.naturalWidth)hide()});
  const boxes=[...document.querySelectorAll('#catalogue input')];
  const limit=returning?Number(paidPack):4;
  try {
@@ -137,6 +180,22 @@ import { birthdayCourses, birthdayCategories } from '../data/anniversaire42';
 #noel details{border-bottom:1px solid var(--line);padding:16px 0}
 #noel summary{cursor:pointer;font-weight:bold}
 #noel .course{display:flex;gap:12px;padding:12px 0;cursor:pointer}
+#noel .samples{display:flex;align-items:center;justify-content:center;padding:12px 0;margin:4px 0;isolation:isolate}
+#noel .samples img{width:37%;height:auto;aspect-ratio:1.13;object-fit:contain;background:#fff;border:3px solid white;border-radius:7px;box-shadow:0 5px 12px #15120c26;transform:rotate(-6deg)}
+#noel .samples img+img{margin-left:-5%;transform:rotate(6deg)}
+#noel .samples:has(:nth-child(4)) img{width:29%;aspect-ratio:1.05}
+#noel .samples img:nth-child(2):not(:last-child){transform:rotate(-2deg) translateY(-6%)}
+#noel .samples img:nth-child(3){transform:rotate(2deg) translateY(-6%)}
+#noel .examples{font-size:13px;text-align:center;color:var(--muted)}
+#noel .mini{display:grid;flex:0 0 clamp(88px,17vw,144px);aspect-ratio:1.25;align-self:center;background:white;border-radius:8px;overflow:hidden;box-shadow:0 2px 7px #1a1a171a}
+#noel .mini img{display:block;width:100%;height:100%;object-fit:contain}
+#noel .sleeve{display:grid;place-items:center;font:bold clamp(13px,2vw,20px) Georgia;color:white;background:linear-gradient(140deg,#1c3857,#733793)}
+#noel details:last-of-type .sleeve{background:linear-gradient(140deg,#803120,#bf6024)}
+#noel .course{align-items:center;border-radius:9px;padding:12px 6px;font-size:16px}
+#noel .course:has(:checked){background:var(--line)}
+#noel .course:has(:checked) .mini{outline:2px solid var(--coral)}
+#noel .course input{margin:0}
+@media(max-width:560px){#noel .course{font-size:14px;gap:9px;line-height:1.4;padding:12px 2px}#noel .course strong{font-size:15px}#noel .mini{flex-basis:25%}}
 #noel input{width:20px;height:20px;flex-shrink:0;accent-color:#ae392b}
 #noel .recap{display:flex;justify-content:space-between;flex-wrap:wrap;padding:16px 0;gap:8px}
 #noel a{color:inherit;text-decoration:underline}
