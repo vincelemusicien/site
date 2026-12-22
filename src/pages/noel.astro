@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { birthdayCourses, birthdayCategories } from '../data/anniversaire42';
+---
+<BaseLayout title="Le Noël du home-studiste | Le Musicien" description="Deux ou quatre formations de musique à choisir pour toi ou à offrir. Bon de Noël à imprimer." noindex={true}>
+<div id="noel">
+<section class="hero">
+<div class="star" aria-hidden="true">✦</div>
+<b>LE MUSICIEN &nbsp; / &nbsp; NOËL 2026</b>
+<h1>Cette année, sous le sapin,<br/><em>mets de la musique.</em></h1>
+<p>Tu as peut-être déjà ton 47e compresseur. Et si, entre deux repas de famille, tu prenais enfin le temps de t’en servir ?</p>
+<a href="#catalogue">Voir les 28 formations ↓</a>　<a href="#cadeau">Je veux offrir un bon ↓</a>
+</section>
+<div id="vente">
+<p class="date">Jusqu’au dimanche 27 décembre à 23 h 59, heure de Paris</p>
+<div class="pair">
+<article><b>LE DUO</b><h2>2 formations <em>59 €</em></h2>
+<p>29,50 € par cours. De quoi faire avancer un morceau qui traîne sur ton disque dur.</p>
+<a class="cta" data-buy="2" hidden>Je prends le duo</a></article>
+<article><b>LE QUATUOR</b><h2>4 formations <em>99 €</em></h2>
+<p>24,75 € par cours. De la première idée jusqu’au master, compose ton parcours.</p>
+<a class="cta" data-buy="4" hidden>Je prends le quatuor</a></article>
+</div>
+<p class="date" id="status" role="status">Ouverture des commandes à venir.</p>
+<p class="date">Un seul paiement · Accès à vie · Un bénéficiaire par pack</p>
+<p class="date"><a href="https://productionmusicale.systeme.io/cgv">Conditions de vente et confidentialité</a></p>
+</div>
+<section id="cadeau">
+<div><b>À GLISSER DANS UNE ENVELOPPE</b>
+<h2>Tu offres le pack.<br/>La personne choisit.</h2>
+<p>Pas besoin de savoir si ton frère utilise Logic ou si son mix manque de compression. Achète le pack avec <strong>ton adresse email</strong>, puis imprime ce bon. Tu peux aussi l’enregistrer en PDF.</p>
+<p>Après la surprise, demande-lui ses choix et envoie-les depuis l’adresse de commande avec son email. Je lui ouvrirai les accès après vérification.</p>
+<label>Nombre de formations <select id="format"><option value="2">2 · Duo</option><option value="4">4 · Quatuor</option></select></label>
+<button class="cta" id="print">Imprimer le bon cadeau</button>
+<small>Modèle à compléter à la main. Seule une commande réglée donne droit aux cours.</small></div>
+<div id="card">
+<b>✦　 LE MUSICIEN　 ✦</b>
+<h2>Joyeux Noël !</h2>
+<svg viewBox="0 0 300 88" width="100%" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M25 42H275 M25 50H275 M25 58H275 M25 66H275 M25 74H275" opacity=".34"/>
+<path d="M137 64V22L169 15V56 M137 29L169 22" stroke-width="4"/>
+<g fill="currentColor"><ellipse cx="130" cy="65" rx="8" ry="5"/><ellipse cx="162" cy="57" rx="8" ry="5"/><path d="M80 17l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM214 32l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/></g></svg>
+<strong><span id="qty">2</span> formations de musique au choix</strong>
+<p>À suivre en ligne, à ton rythme, sans limite de durée.</p>
+<div class="write">Pour</div><div class="write">De la part de</div>
+<p>Choisis tes cours sur <strong>lemusicien.fr/noel/</strong> et donne tes titres et ton email à la personne qui t’offre ce bon. Elle s’occupe de la suite !</p>
+<small>Bon lié à une commande réglée · vincent@lemusicien.fr</small>
+</div></section>
+<section>
+<b>MES DUOS PRÉFÉRÉS</b><h2>Par quoi commencer ?</h2>
+<details open><summary>J’ai 40 boucles et rien à faire écouter.</summary><p><strong>Arrangements MAO + Finish Line.</strong> Choisis huit mesures que tu aimes, construis les sections autour et fixe-toi une date pour exporter le morceau.</p></details>
+<details><summary>Ma voix se perd dès que les guitares arrivent.</summary><p><strong>Comprendre l’EQ + Comprendre la Compression.</strong> Fais de la place à ta voix, puis garde les fins de phrases audibles.</p></details>
+<details><summary>Je passe mon temps à fouiller dans les menus de Logic.</summary><p><strong>Logic Pro Secrets + Smart Tools Logic.</strong> Raccourcis, édition, outils intelligents… de quoi passer plus de temps à jouer.</p></details>
+</section>
+<section id="catalogue"><b>À LA CARTE</b><h2>Compose ton pack</h2>
+<p>Tu peux mélanger les catégories. Coche les cours qui te tentent pour préparer ton message après achat.</p>
+{birthdayCategories.filter(c=>c.id!=='all').map(cat=><details><summary>{cat.label}</summary>{birthdayCourses.filter(c=>c.category===cat.id).map(c=><label class="course"><input type="checkbox" value={c.title}/><span><strong>{c.title}</strong><br/>{c.description} {c.note}</span></label>)}</details>)}
+<div class="recap"><strong id="count" aria-live="polite">Aucune formation sélectionnée</strong><a href="#vente">Voir les packs ↑</a></div>
+</section>
+<section id="choix"><b>APRÈS TA COMMANDE</b><h2>Envoie-moi tes choix</h2>
+<p>Depuis l’adresse utilisée pour le paiement, écris-moi à <a href="mailto:vincent@lemusicien.fr">vincent@lemusicien.fr</a> avec les 2 ou 4 titres du pack. Pour un cadeau, ajoute l’adresse du bénéficiaire une fois la surprise passée.</p>
+<p>Tu peux revenir ici après le 27 décembre. Je vérifie chaque commande et j’ouvre les accès manuellement.</p>
+<a class="cta" id="mail" hidden>Préparer mon email</a>
+<p id="selection"></p></section>
+</div>
+<script is:inline>
+(()=>{
+ const links = {"2":"https://productionmusicale.systeme.io/74011478","4":"https://productionmusicale.systeme.io/0300ced4"};
+ const $ = id=>document.getElementById(id);
+ const paidPack=new URLSearchParams(location.search).get('pack');
+ const returning=paidPack==='2'||paidPack==='4';
+ if(returning){
+  $('vente').hidden=true;
+  $('format').value=paidPack;
+  $('qty').textContent=paidPack;
+  document.querySelector('#noel .hero p').textContent='Merci pour ta commande ! Imprime ton bon ou coche tes '+paidPack+' cours puis prépare ton email en bas de page.';
+  document.querySelector('#noel .recap a').href='#choix';
+  document.querySelector('#noel .recap a').textContent='Envoyer mes choix ↓';
+ }
+ function refresh(){
+  const closed=Date.now()>=Date.parse("2026-12-28T00:00:00+01:00");
+  let active=0;
+  document.querySelectorAll('#noel [data-buy]').forEach(a=>{
+   const url=links[a.dataset.buy];
+   a.hidden=closed||!url;
+   if(a.hidden) a.removeAttribute('href');
+   else {a.href=url;active++}
+  });
+  $('status').hidden=active===2;
+  $('status').textContent=closed?'Les commandes sont closes. Tu peux toujours utiliser ton cadeau.':'Ouverture des commandes à venir.';
+ }
+ refresh();setInterval(refresh,15000);
+ $('format').onchange=()=>{$('qty').textContent=$('format').value};
+ $('print').onclick=()=>window.print();
+ const boxes=[...document.querySelectorAll('#catalogue input')];
+ const limit=returning?Number(paidPack):4;
+ try {
+  const prior=JSON.parse(sessionStorage.getItem('noel26')||'[]');
+  boxes.filter(b=>prior.includes(b.value)).slice(0,limit).forEach(b=>b.checked=true);
+ }catch{}
+ function update(){
+  const titles=boxes.filter(b=>b.checked).map(b=>b.value);
+  const n=titles.length;
+  boxes.forEach(b=>b.disabled=n>=limit&&!b.checked);
+  $('count').textContent=n+' cours sélectionné'+(n>1?'s':'');
+  $('selection').textContent=titles.join(' · ');
+  $('mail').hidden=returning?n!==limit:n!==2&&n!==4;
+  $('mail').href='mailto:vincent@lemusicien.fr?subject='+encodeURIComponent('Noël 2026 - mes '+n+' formations')+'&body='+encodeURIComponent('Bonjour Vince,\n\nVoici mes choix :\n'+titles.join('\n')+'\n\nAdresse pour les accès : à compléter\nMerci !');
+ }
+ boxes.forEach(b=>b.onchange=()=>{update();try{sessionStorage.setItem('noel26',JSON.stringify(boxes.filter(c=>c.checked).map(c=>c.value)))}catch{}}); update();
+ window.addEventListener('pageshow',()=>{refresh();update();$('qty').textContent=$('format').value});
+})();
+</script>
+<style is:global>
+#noel{max-width:1080px;margin:auto;padding:20px 5% 80px;font:17px/1.58 var(--sans);color:var(--text)}
+#noel [hidden]{display:none!important}
+#noel section{margin:45px 0}
+#noel .hero{text-align:center;background:#103d35;color:#fff8e6;border-radius:26px;padding:35px 5% 48px;margin:0}
+#noel .hero p{max-width:560px;margin:22px auto}
+#noel .hero a{display:inline-block;color:#fff8e6}
+#noel b{font:bold 12px var(--sans);letter-spacing:.14em}
+#noel h1,#noel h2{font:normal clamp(32px,4vw,47px)/1.07 var(--serif);letter-spacing:-.04em;margin:15px 0;color:inherit}
+#noel h1{font-size:clamp(38px,6.6vw,78px)}
+#noel .star,#noel .hero em{color:#ffd392}
+#noel .star{font-size:38px}
+#noel .pair,#noel #cadeau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#noel article{border:1px solid var(--line-strong);padding:26px;border-radius:20px;display:flex;flex-direction:column;background:var(--surface)}
+#noel article em{display:block;color:var(--coral);font-size:1.35em}
+#noel .cta{display:block;text-align:center;background:#ae392b;color:white;border:0;border-radius:10px;padding:14px 18px;font:bold 16px var(--sans);cursor:pointer;text-decoration:none;margin:18px 0 10px}
+#noel article .cta{margin-top:auto}
+#noel .date{text-align:center;font-size:15px;margin:20px 0}
+#noel #cadeau{align-items:center;gap:32px}
+#noel select{padding:9px;font:inherit}
+#noel #card{background:#fffaee;color:#153e33;text-align:center;padding:8%;border:2px solid #a87b39;outline:1px solid #a87b39;outline-offset:-9px;border-radius:5px;font:16px/1.45 Georgia,serif}
+#noel #card h2,#noel #card svg{color:#a73529}
+#noel .write{border-bottom:1px dotted;text-align:left;padding-top:20px;font-style:italic}
+#noel details{border-bottom:1px solid var(--line);padding:16px 0}
+#noel summary{cursor:pointer;font-weight:bold}
+#noel .course{display:flex;gap:12px;padding:12px 0;cursor:pointer}
+#noel input{width:20px;height:20px;flex-shrink:0;accent-color:#ae392b}
+#noel .recap{display:flex;justify-content:space-between;flex-wrap:wrap;padding:16px 0;gap:8px}
+#noel a{color:inherit;text-decoration:underline}
+@media(max-width:740px){#noel .pair,#noel #cadeau{grid-template-columns:1fr}#noel{font-size:16px}}
+@media print{
+ @page{size:A4 portrait;margin:18mm}
+ body,html,main,#noel,#noel #cadeau{display:block!important;background:white!important;padding:0!important;margin:0!important}
+ body>*:not(main),main>*:not(#noel),#noel>*:not(#cadeau),#noel #cadeau>*:not(#card){display:none!important}
+ #noel #card{width:155mm;margin:12mm auto;padding:13mm;break-inside:avoid}
+}
+</style>
+</BaseLayout>
