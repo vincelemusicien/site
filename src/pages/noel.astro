@@ -188,16 +188,16 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
   let missing=false,gifts=0;
   const lines=titles.map(title=>{
    const field=fields.get(title);
-   if(!gift.checked||field?.select.value!=='gift')return title+' : pour moi (email de commande)';
+   if(!gift.checked||field?.select.value!=='gift')return title+' (pour moi)\nEmail pour recevoir le cours : mon adresse indiquée ci-dessus';
    gifts++;
    if(!field.email.validity.valid)missing=true;
-   return title+' : cadeau pour '+field.email.value.trim();
+   return title+' (cadeau)\nEmail pour recevoir le cours : '+field.email.value.trim();
   });
   const ready=returning?n===limit:n===2||n===4;
-  $('hint').textContent=!ready?'Coche '+(returning?limit:'2 ou 4')+' cours dans le catalogue pour préparer ton email.':gift.checked&&!gifts?'Indique au moins un cours à offrir ou décoche l’option cadeau.':missing?'Complète chaque adresse cadeau avant de préparer ton email.':'Vérifie les destinataires puis envoie le message dans ton application email.';
+  $('hint').textContent=!ready?'Coche '+(returning?limit:'2 ou 4')+' cours dans le catalogue pour préparer ton email.':gift.checked&&!gifts?'Indique au moins un cours à offrir ou décoche l’option cadeau.':missing?'Complète chaque adresse cadeau avant de préparer ton email.':'Avant d’envoyer le message, précise bien l’adresse email où tu souhaites recevoir tes cours et vérifie celle de chaque bénéficiaire.';
   const mail=$('mail');mail.hidden=!ready||missing||(gift.checked&&!gifts);
   if(mail.hidden){mail.removeAttribute('href');return}
-  mail.href='mailto:vincent@lemusicien.fr?subject='+encodeURIComponent('Noël 2026 - pack de '+n+' formations')+'&body='+encodeURIComponent('Bonjour Vince,\n\nVoici ma répartition :\n'+lines.join('\n')+'\n\nMerci !');
+  mail.href='mailto:vincent@lemusicien.fr?subject='+encodeURIComponent('Noël 2026 - pack de '+n+' formations')+'&body='+encodeURIComponent('Bonjour Vince,\n\n'+(gifts<n?'Mon email pour recevoir mes cours : [à compléter avant envoi]\n\n':'')+'Voici mes choix :\n\n'+lines.join('\n\n')+'\n\nMerci !');
  }
  function update(){
   const titles=selected(),n=titles.length;
