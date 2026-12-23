@@ -44,34 +44,37 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
 <b>LE MUSICIEN &nbsp; / &nbsp; NOËL 2026</b>
 <h1>Cette année, sous le sapin,<br/><em>mets de la musique.</em></h1>
 <p>Tu as peut-être déjà ton 47e compresseur. Et si, entre deux repas de famille, tu prenais enfin le temps de t’en servir ?</p>
-<a href="#catalogue">Voir les 28 formations ↓</a>　<a href="#cadeau">Je veux offrir un bon ↓</a>
+<a href="#catalogue">Voir les 28 formations ↓</a>　<a href="#option-cadeau">Comment offrir un cours ? ↓</a>
 </section>
+<div id="option-cadeau">
+<label class="giftcheck"><input type="checkbox" id="gift"/> Je veux offrir un ou plusieurs cours</label>
+<p id="giftinfo" hidden>Paie avec <strong>ton propre email</strong>. Après la commande, tu pourras imprimer un bon par cours, puis préciser qui reçoit quoi. Tu peux aussi laisser tes proches choisir. Attends d’avoir offert les bons avant de m’envoyer leurs coordonnées.</p>
+</div>
 <div id="vente">
 <p class="date">Jusqu’au dimanche 27 décembre à 23 h 59, heure de Paris</p>
 <div class="pair">
 <article><b>LE DUO</b><h2>2 formations <em>59 €</em></h2>
 <div class="samples" aria-hidden="true">{["Arrangements MAO","Finish Line"].map(title=><img src={pics[title]} alt="" width="150" height="100" decoding="async"/>)}</div>
 <small class="examples">Exemple de sélection · à toi de choisir</small>
-<p>29,50 € par cours. De quoi faire avancer un morceau qui traîne sur ton disque dur.</p>
+<p>Pour 59 €, choisis deux formations. Tu peux en garder une et offrir l’autre, offrir les deux ou tout garder.</p>
 <a class="cta" data-buy="2" hidden>Je prends le duo</a></article>
 <article><b>LE QUATUOR</b><h2>4 formations <em>99 €</em></h2>
 <div class="samples" aria-hidden="true">{["Fondations MAO","La méthode PMER","Mixage Rapide","Mastering Maison"].map(title=><img src={pics[title]} alt="" width="150" height="100" decoding="async"/>)}</div>
 <small class="examples">Exemple de sélection · à toi de choisir</small>
-<p>24,75 € par cours. De la première idée jusqu’au master, compose ton parcours.</p>
+<p>Quatre cours à 24,75 € chacun. Garde ceux qui te plaisent et offre les autres, ou offre les quatre !</p>
 <a class="cta" data-buy="4" hidden>Je prends le quatuor</a></article>
 </div>
 <p class="date" id="status" role="status">Ouverture des commandes à venir.</p>
-<p class="date">Un seul paiement · Accès à vie · Un bénéficiaire par pack</p>
+<p class="date">Un seul paiement · Accès à vie · Un bénéficiaire par cours</p>
 <p class="date"><a href="https://productionmusicale.systeme.io/cgv">Conditions de vente et confidentialité</a></p>
 </div>
-<section id="cadeau">
-<div><b>À GLISSER DANS UNE ENVELOPPE</b>
-<h2>Tu offres le pack.<br/>La personne choisit.</h2>
-<p>Pas besoin de savoir si ton frère utilise Logic ou si son mix manque de compression. Achète le pack avec <strong>ton adresse email</strong>, puis imprime ce bon. Tu peux aussi l’enregistrer en PDF.</p>
-<p>Après la surprise, demande-lui ses choix et envoie-les depuis l’adresse de commande avec son email. Je lui ouvrirai les accès après vérification.</p>
-<label>Nombre de formations <select id="format"><option value="2">2 · Duo</option><option value="4">4 · Quatuor</option></select></label>
-<button class="cta" id="print">Imprimer le bon cadeau</button>
-<small>Modèle à compléter à la main. Seule une commande réglée donne droit aux cours.</small></div>
+<section id="cadeau" hidden>
+<div><b>UN BON PAR FORMATION</b>
+<h2>Un cours sous le sapin</h2>
+<p>Imprime un bon pour chaque cours offert. Inscris le titre ou laisse la personne choisir dans le catalogue. Tu peux aussi enregistrer le bon en PDF.</p>
+<p>Une fois les cadeaux ouverts, coche les cours dans le catalogue et précise les destinataires en bas de page. Les accès seront activés après vérification de ta commande.</p>
+<button type="button" class="cta" id="print">Imprimer un bon cadeau</button>
+<small>Ce bon correspond à un seul cours d’un pack payé.</small></div>
 <div id="card">
 <b>✦　 LE MUSICIEN　 ✦</b>
 <h2>Joyeux Noël !</h2>
@@ -79,10 +82,11 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
 <path d="M25 42H275 M25 50H275 M25 58H275 M25 66H275 M25 74H275" opacity=".34"/>
 <path d="M137 64V22L169 15V56 M137 29L169 22" stroke-width="4"/>
 <g fill="currentColor"><ellipse cx="130" cy="65" rx="8" ry="5"/><ellipse cx="162" cy="57" rx="8" ry="5"/><path d="M80 17l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM214 32l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/></g></svg>
-<strong><span id="qty">2</span> formations de musique au choix</strong>
-<p>À suivre en ligne, à ton rythme, sans limite de durée.</p>
+<strong>Une formation de musique à vie</strong>
 <div class="write">Pour</div><div class="write">De la part de</div>
-<p>Choisis tes cours sur <strong>lemusicien.fr/noel/</strong> et donne tes titres et ton email à la personne qui t’offre ce bon. Elle s’occupe de la suite !</p>
+<div class="write">Formation</div>
+<p>Si le titre est libre, choisis ton cours sur lemusicien.fr/noel/ puis communique ton choix et ton email à la personne qui t’offre ce bon.</p>
+<p>Après activation de ton accès<br/><strong>Accéder à mon cours : <a href="https://lemusicien.fr/login">lemusicien.fr/login</a></strong></p>
 <small>Bon lié à une commande réglée · vincent@lemusicien.fr</small>
 </div></section>
 <section>
@@ -100,7 +104,9 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
 <div class="recap"><strong id="count" aria-live="polite">Aucune formation sélectionnée</strong><a href="#vente">Voir les packs ↑</a></div>
 </section>
 <section id="choix"><b>APRÈS TA COMMANDE</b><h2>Envoie-moi tes choix</h2>
-<p>Depuis l’adresse utilisée pour le paiement, écris-moi à <a href="mailto:vincent@lemusicien.fr">vincent@lemusicien.fr</a> avec les 2 ou 4 titres du pack. Pour un cadeau, ajoute l’adresse du bénéficiaire une fois la surprise passée.</p>
+<p>Envoie ta sélection depuis l’adresse de commande à <a href="mailto:vincent@lemusicien.fr">vincent@lemusicien.fr</a>. Pour offrir un ou plusieurs cours, <a href="#option-cadeau">coche l’option cadeau</a> puis indique le destinataire de chaque cours.</p>
+<div id="assign" hidden><p>Choisis « Pour moi » ou « À offrir » pour chaque formation cochée. Pour un cadeau, saisis l’adresse du bénéficiaire après la surprise. Ces adresses restent dans la page jusqu’à la préparation de ton email.</p><div id="rows"></div></div>
+<p id="hint" role="status"></p>
 <p>Tu peux revenir ici après le 27 décembre. Je vérifie chaque commande et j’ouvre les accès manuellement.</p>
 <a class="cta" id="mail" hidden>Préparer mon email</a>
 <p id="selection"></p></section>
@@ -113,9 +119,7 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
  const returning=paidPack==='2'||paidPack==='4';
  if(returning){
   $('vente').hidden=true;
-  $('format').value=paidPack;
-  $('qty').textContent=paidPack;
-  document.querySelector('#noel .hero p').textContent='Merci pour ta commande ! Imprime ton bon ou coche tes '+paidPack+' cours puis prépare ton email en bas de page.';
+  document.querySelector('#noel .hero p').textContent='Merci pour ta commande ! Choisis tes '+paidPack+' cours. Si tu veux en offrir, coche l’option cadeau et imprime un bon par cours.';
   document.querySelector('#noel .recap a').href='#choix';
   document.querySelector('#noel .recap a').textContent='Envoyer mes choix ↓';
  }
@@ -132,7 +136,8 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
   $('status').textContent=closed?'Les commandes sont closes. Tu peux toujours utiliser ton cadeau.':'Ouverture des commandes à venir.';
  }
  refresh();setInterval(refresh,15000);
- $('format').onchange=()=>{$('qty').textContent=$('format').value};
+ const gift=$('gift');
+ try{gift.checked=sessionStorage.getItem('noelGift')==='1'}catch{}
  $('print').onclick=()=>window.print();
  document.querySelectorAll('#noel .mini img').forEach(img=>{const hide=()=>img.parentElement.hidden=true;img.addEventListener('error',hide);if(img.complete&&!img.naturalWidth)hide()});
  const boxes=[...document.querySelectorAll('#catalogue input')];
@@ -141,17 +146,54 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
   const prior=JSON.parse(sessionStorage.getItem('noel26')||'[]');
   boxes.filter(b=>prior.includes(b.value)).slice(0,limit).forEach(b=>b.checked=true);
  }catch{}
+ const fields=new Map();
+ function recipient(title){
+  if(fields.has(title))return fields.get(title);
+  const row=document.createElement('div');
+  row.className='recipient';
+  const label=document.createElement('label');
+  label.textContent=title;
+  const select=document.createElement('select');
+  select.add(new Option('Pour moi','self'));select.add(new Option('À offrir','gift'));
+  label.append(select);
+  const email=document.createElement('input');
+  email.type='email';email.required=true;email.autocomplete='off';email.placeholder='Email du bénéficiaire';
+  email.setAttribute('aria-label','Email du bénéficiaire pour '+title);
+  email.hidden=true;
+  row.append(label,email);
+  select.onchange=()=>{email.hidden=select.value!=='gift';compose()};
+  email.oninput=compose;
+  const field={row,select,email}; fields.set(title,field);return field;
+ }
+ const selected=()=>boxes.filter(b=>b.checked).map(b=>b.value);
+ function compose(){
+  const titles=selected(),n=titles.length;
+  let missing=false,gifts=0;
+  const lines=titles.map(title=>{
+   const field=fields.get(title);
+   if(!gift.checked||field?.select.value!=='gift')return title+' : pour moi (email de commande)';
+   gifts++;
+   if(!field.email.validity.valid)missing=true;
+   return title+' : cadeau pour '+field.email.value.trim();
+  });
+  const ready=returning?n===limit:n===2||n===4;
+  $('hint').textContent=!ready?'Coche '+(returning?limit:'2 ou 4')+' cours dans le catalogue pour préparer ton email.':gift.checked&&!gifts?'Indique au moins un cours à offrir ou décoche l’option cadeau.':missing?'Complète chaque adresse cadeau avant de préparer ton email.':'Vérifie les destinataires puis envoie le message dans ton application email.';
+  const mail=$('mail');mail.hidden=!ready||missing||(gift.checked&&!gifts);
+  if(mail.hidden){mail.removeAttribute('href');return}
+  mail.href='mailto:vincent@lemusicien.fr?subject='+encodeURIComponent('Noël 2026 - pack de '+n+' formations')+'&body='+encodeURIComponent('Bonjour Vince,\n\nVoici ma répartition :\n'+lines.join('\n')+'\n\nMerci !');
+ }
  function update(){
-  const titles=boxes.filter(b=>b.checked).map(b=>b.value);
-  const n=titles.length;
+  const titles=selected(),n=titles.length;
   boxes.forEach(b=>b.disabled=n>=limit&&!b.checked);
   $('count').textContent=n+' cours sélectionné'+(n>1?'s':'');
-  $('selection').textContent=titles.join(' · ');
-  $('mail').hidden=returning?n!==limit:n!==2&&n!==4;
-  $('mail').href='mailto:vincent@lemusicien.fr?subject='+encodeURIComponent('Noël 2026 - mes '+n+' formations')+'&body='+encodeURIComponent('Bonjour Vince,\n\nVoici mes choix :\n'+titles.join('\n')+'\n\nAdresse pour les accès : à compléter\nMerci !');
+  $('selection').textContent=gift.checked?'':titles.join(' · ');
+  $('giftinfo').hidden=$('cadeau').hidden=$('assign').hidden=!gift.checked;
+  $('rows').replaceChildren(...titles.map(t=>recipient(t).row));
+  compose();
  }
+ gift.onchange=()=>{try{sessionStorage.setItem('noelGift',gift.checked?'1':'0')}catch{}update()};
  boxes.forEach(b=>b.onchange=()=>{update();try{sessionStorage.setItem('noel26',JSON.stringify(boxes.filter(c=>c.checked).map(c=>c.value)))}catch{}}); update();
- window.addEventListener('pageshow',()=>{refresh();update();$('qty').textContent=$('format').value});
+ window.addEventListener('pageshow',()=>{refresh();update()});
 })();
 </script>
 <style is:global>
@@ -166,6 +208,13 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
 #noel h1{font-size:clamp(38px,6.6vw,78px)}
 #noel .star,#noel .hero em{color:#ffd392}
 #noel .star{font-size:38px}
+#noel #option-cadeau{margin:24px auto;padding:16px;border:1px solid var(--line-strong);border-radius:14px;scroll-margin-top:100px}
+#noel .giftcheck{display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;font-weight:bold}
+#noel .recipient{padding:14px 0;border-bottom:1px solid var(--line)}
+#noel .recipient label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:bold}
+#noel .recipient input[type=email]{display:block;width:100%;height:auto;margin:10px 0 0;padding:12px;font:inherit;border:1px solid var(--line-strong);border-radius:8px}
+#noel .recipient input[hidden],#noel #cadeau[hidden]{display:none!important}
+#noel #card a{display:block;font-size:1.28em}
 #noel .pair,#noel #cadeau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 #noel article{border:1px solid var(--line-strong);padding:26px;border-radius:20px;display:flex;flex-direction:column;background:var(--surface)}
 #noel article em{display:block;color:var(--coral);font-size:1.35em}
