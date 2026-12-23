@@ -89,7 +89,7 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
 <p>Après activation de ton accès<br/><strong>Accéder à mon cours : <a href="https://lemusicien.fr/login">lemusicien.fr/login</a></strong></p>
 <small>Bon lié à une commande réglée · vincent@lemusicien.fr</small>
 </div></section>
-<section>
+<section id="ideas">
 <b>MES DUOS PRÉFÉRÉS</b><h2>Par quoi commencer ?</h2>
 <details open><summary>J’ai 40 boucles et rien à faire écouter.</summary><p><strong>Arrangements MAO + Finish Line.</strong> Choisis huit mesures que tu aimes, construis les sections autour et fixe-toi une date pour exporter le morceau.</p></details>
 <details><summary>Ma voix se perd dès que les guitares arrivent.</summary><p><strong>Comprendre l’EQ + Comprendre la Compression.</strong> Fais de la place à ta voix, puis garde les fins de phrases audibles.</p></details>
@@ -119,9 +119,26 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
  const returning=paidPack==='2'||paidPack==='4';
  if(returning){
   $('vente').hidden=true;
-  document.querySelector('#noel .hero p').textContent='Merci pour ta commande ! Choisis tes '+paidPack+' cours. Si tu veux en offrir, coche l’option cadeau et imprime un bon par cours.';
+  $('noel').classList.add('after');
+  $('ideas').hidden=true;
+  document.title='Mes '+paidPack+' formations de Noël | Le Musicien';
+  const hero=document.querySelector('#noel .hero');
+  hero.querySelector('h1').textContent='Mes '+paidPack+' formations de Noël';
+  hero.querySelector('p').textContent='Coche tes cours puis envoie-moi ta sélection pour que je puisse ouvrir les accès.';
+  hero.querySelectorAll('a').forEach(a=>a.hidden=true);
+  hero.querySelector('.star').hidden=true;
+  $('giftinfo').textContent='Imprime un bon par cours offert. Si tu préfères laisser tes proches choisir, reviens ici après Noël pour finaliser ta sélection.';
+  $('catalogue').querySelector('b').textContent='ÉTAPE 1 SUR 2';
+  $('catalogue').querySelector('h2').textContent='Choisis tes '+paidPack+' cours';
+  $('catalogue').querySelector('p').textContent='Ouvre une catégorie pour voir les cours. Tu peux mélanger les catégories.';
+  $('choix').querySelector('b').textContent='ÉTAPE 2 SUR 2';
+  $('choix').querySelector('h2').textContent='Confirme par email';
+  $('choix').querySelector('p').textContent='Utilise l’adresse de ta commande. Je vérifie chaque demande et j’ouvre les accès manuellement.';
+  $('choix').querySelector('p:nth-of-type(2)').textContent='Ton application email ne s’ouvre pas ? Envoie les titres et les adresses des bénéficiaires à vincent@lemusicien.fr.';
+  $('catalogue').insertBefore($('count').parentElement,$('catalogue').querySelector('details'));
+  $('choix').querySelector('h2').after($('selection'));
   document.querySelector('#noel .recap a').href='#choix';
-  document.querySelector('#noel .recap a').textContent='Envoyer mes choix ↓';
+  document.querySelector('#noel .recap a').textContent='Confirmer mes choix ↓';
  }
  function refresh(){
   const closed=Date.now()>=Date.parse("2026-12-28T00:00:00+01:00");
@@ -186,6 +203,13 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
   const titles=selected(),n=titles.length;
   boxes.forEach(b=>b.disabled=n>=limit&&!b.checked);
   $('count').textContent=n+' cours sélectionné'+(n>1?'s':'');
+  if(returning){
+   $('count').textContent=n+' / '+limit+' cours choisis';
+   const next=$('catalogue').querySelector('.recap a');
+   next.hidden=n!==limit;
+   $('choix').hidden=n!==limit;
+   $('catalogue').querySelector('p').textContent=n===limit?'Ta sélection est complète. Décoche un cours pour le remplacer.':'Ouvre une catégorie et coche les cours de ton choix.';
+  }
   $('selection').textContent=gift.checked?'':titles.join(' · ');
   $('giftinfo').hidden=$('cadeau').hidden=$('assign').hidden=!gift.checked;
   $('rows').replaceChildren(...titles.map(t=>recipient(t).row));
@@ -246,6 +270,13 @@ const pics: Record<string,string> = Object.fromEntries(await Promise.all(Object.
 #noel .course input{margin:0}
 @media(max-width:560px){#noel .course{font-size:14px;gap:9px;line-height:1.4;padding:12px 2px}#noel .course strong{font-size:15px}#noel .mini{flex-basis:25%}}
 #noel input{width:20px;height:20px;flex-shrink:0;accent-color:#ae392b}
+#noel.after .hero{padding:24px 5%}
+#noel.after .hero h1{font-size:clamp(29px,5vw,47px);margin:10px 0}
+#noel.after .hero p{margin:0 auto}
+#noel.after section:not(.hero){margin:25px 0;scroll-margin-top:90px}
+#noel.after .recap{position:sticky;top:0;background:var(--surface);padding:12px;z-index:5;border-radius:10px;align-items:center}
+#noel.after .recap a{background:#ae392b;color:white;padding:8px 12px;border-radius:8px;text-decoration:none}
+#noel.after #selection{font-weight:bold}
 #noel .recap{display:flex;justify-content:space-between;flex-wrap:wrap;padding:16px 0;gap:8px}
 #noel a{color:inherit;text-decoration:underline}
 @media(max-width:740px){#noel .pair,#noel #cadeau{grid-template-columns:1fr}#noel{font-size:16px}}
