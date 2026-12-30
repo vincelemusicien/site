@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getImage } from 'astro:assets';
+import portrait from '../../public/images/vince-home-studio.png';
+const photo = await getImage({src:portrait,width:1000,format:'webp',quality:85});
+---
+<BaseLayout title="Audit bilan MAO 2026 avec Vince | Le Musicien" description="Fais écouter ta musique à Vince. Choisis un retour vidéo privé à 49 € ou un bilan individuel avec 45 minutes sur Zoom à 99 €." noindex={true} hideHeader={true} image="/images/vince-home-studio.png">
+<article id="audit">
+<div class="bar" data-status>Offre flash • Jusqu’au 1er janvier 2027 inclus à 23 h 59, heure de Paris</div>
+<header class="wrap">
+<div><small>Le Musicien &nbsp; / &nbsp; Audit bilan MAO 2026</small>
+<h1>Et si on écoutait <em>ta musique&nbsp;?</em></h1>
+<p>Tu as refait le mix trois fois. Le refrain te paraît toujours un peu mou. Et à force de l’écouter, tu ne sais même plus si tu préférais la première version…</p>
+<p>Envoie-moi ta prod. Je te dirai ce qui fonctionne déjà, où je décroche et ce que j’essaierais en premier à ta place.</p>
+<a class="cta" href="#formules">Voir les deux audits dès 49 € ↓</a></div>
+<figure><img src={photo.src} alt="Vince au travail dans son home studio" width="1000" height="667" fetchpriority="high"/>
+<figcaption><b>Vince</b> &nbsp; / &nbsp; Musicien, producteur et formateur</figcaption></figure>
+</header>
+<section class="listen"><div class="wrap">
+<small>Dans les oreilles de Vince &nbsp; / &nbsp; Exemple de retour</small>
+<h2>« Mon refrain manque de pêche. »</h2>
+<div class="wave" aria-hidden="true">{Array.from({length:94},(_,i)=><i style={'height:'+(i===53?100:10+Math.abs(Math.sin(i*21.3)*Math.cos(i*.21))*(i<49?66:i<54?10:84))+'%'}></i>)}</div>
+<p>Avant de toucher au compresseur, j’écouterais les quatre mesures qui précèdent. Si la guitare joue déjà à fond, en stéréo, avec les chœurs et les cymbales… qu’est-ce qu’il reste à faire entrer au refrain&nbsp;?</p>
+<p><strong>Premier essai</strong> • Coupe les doubles de guitare à la fin du couplet. Remets-les sur le premier temps du refrain. Réécoute les deux versions au même volume.</p>
+</div></section>
+<section class="wrap" id="formules"><small>Les réservations</small><h2>Sur quoi veux-tu avancer&nbsp;?</h2>
+<p id="fin" hidden>Les réservations sont closes. Si tu as déjà ta place, envoie-moi ta musique à <a href="mailto:vincent@lemusicien.fr">vincent@lemusicien.fr</a>.</p>
+<div class="grid">
+<div class="card"><small>01 &nbsp; / &nbsp; 15 places</small><h3>Audit Production</h3><b class="price">49 €</b>
+<p>« J’ai un morceau en tête et j’aimerais savoir quoi retoucher. »</p>
+<ul><li>J’écoute <strong>un titre</strong>, même en cours de route.</li><li>Je relève les passages clés, de l’arrangement au mix, avec des pistes à tester dans ta session.</li><li>Tu reçois une <strong>vidéo privée de 15 à 20 minutes</strong> sous 7 jours environ après réception de tes éléments.</li></ul>
+<a class="cta" data-buy href="https://productionmusicale.systeme.io/22f5be5a">Je réserve mon retour vidéo • 49 €</a></div>
+<div class="card deep"><small>02 &nbsp; / &nbsp; 10 places</small><h3>Audit 360°</h3><b class="price">99 €</b>
+<p>« Je retrouve les mêmes problèmes d’un titre à l’autre. Comment progresser cette année ? »</p>
+<ul><li>Tu réponds à un court questionnaire et tu m’envoies <strong>une ou deux prods</strong>.</li><li>J’analyse tes titres, tes acquis et ta façon de travailler.</li><li>On fait le bilan ensemble pendant <strong>45 minutes sur Zoom en janvier</strong>. Tu repars avec ta feuille de route pour 2027.</li></ul>
+<a class="cta" data-buy href="https://productionmusicale.systeme.io/12943f10">Je réserve mon bilan • 99 €</a></div></div>
+<p class="note">Paiement unique • Tu peux réserver maintenant et m’envoyer tes titres ensuite.</p></section>
+<section class="wrap voices"><small>Ils ont testé le Pass Audit MAO</small><h2>Après l’écoute</h2><div class="grid">
+<blockquote>« Première fois que je me frotte à des oreilles affûtées… et ça m’a fait un bien fou. Pas de complaisance, mais une vraie bienveillance. Merci pour ton investissement. »<cite>Pascal</cite></blockquote>
+<blockquote>« J’ai déjà demandé des avis à des musiciens pros. Aucun ne m’a donné un retour aussi pertinent. Tu mets le doigt où il faut, et tu expliques clairement comment avancer. »<cite>Claude</cite></blockquote></div>
+<aside><h3>À propos de Vince</h3>Je suis musicien et producteur. J’enseigne la MAO depuis 2016. J’ai notamment composé pour RTL et RTL2. Plus de 6 000 musiciens ont suivi mes formations et plus de 28 000 abonnés me retrouvent sur <a href="https://www.youtube.com/@vincelemusicien">Le Musicien</a>. C’est moi qui écoute chaque titre et qui prépare ton retour.</aside></section>
+<section class="wrap faq"><small>Questions fréquentes</small><h2>Avant de m’envoyer ta prod</h2>
+<details open><summary>Quand vais-je recevoir mon retour en vidéo ?</summary><p>Pour l’Audit Production, compte environ 7 jours à partir du moment où j’ai reçu ton morceau et tes indications. Je t’enverrai le lien privé par e-mail. Tu pourras revoir la vidéo à ton rythme, ta session ouverte à côté.</p></details>
+<details><summary>Comment t’envoyer ma musique ?</summary><p>Après ta commande, envoie un lien privé vers un MP3 ou un WAV à vincent@lemusicien.fr. Vérifie que je peux l’ouvrir et indique-moi ce que tu veux obtenir, avec le minutage du passage qui te pose problème.</p></details>
+<details><summary>Mon titre doit être terminé ?</summary><p>Une démo convient très bien. Dis-moi simplement ce qui est provisoire. Ça m’évitera de passer cinq minutes sur la voix témoin que tu comptes jeter demain matin 😉</p></details>
+<details><summary>Comment se passe le 360° ?</summary><p>Après le questionnaire et l’écoute, on convient par e-mail d’un créneau en janvier 2027. Le retour se fait en direct sur Zoom. On choisit ensemble les priorités de ta feuille de route. La vidéo privée est propre à l’Audit Production.</p></details>
+<details><summary>Jusqu’à quand puis-je réserver ?</summary><p>Jusqu’au vendredi 1er janvier 2027 à 23 h 59, heure de Paris, dans la limite des places disponibles. C’est la date de réservation qui compte.</p></details>
+<a class="cta" href="#formules">Revoir les deux formules ↑</a></section>
+</article>
+<script is:inline>
+(function(){
+const end=Date.parse('2027-01-02T00:00:00+01:00');
+function check(){
+if(Date.now()<end)return;
+document.querySelectorAll('#audit [data-buy],#audit .note,#audit .cta').forEach(el=>el.remove());
+document.querySelector('#audit [data-status]').textContent='Audit bilan 2026 • Réservations closes';
+document.getElementById('fin').hidden=false;
+}
+check();window.addEventListener('pageshow',check);setInterval(check,1000);
+})();
+</script>
+<style>
+#audit{background:#faf7ef;color:#20242a;font:18px/1.58 system-ui,sans-serif;letter-spacing:normal}
+#audit *{box-sizing:border-box}
+#audit :is(h1,h2,h3,p,a,summary,blockquote){color:inherit}
+#audit :is(h1,h2,h3){font-family:inherit;letter-spacing:-.05em;line-height:1.04;margin:18px 0 24px;font-weight:800}
+#audit h1{font-size:clamp(44px,6.1vw,82px)}
+#audit h2{font-size:clamp(32px,4vw,55px)}
+#audit h3{font-size:31px;margin-bottom:8px}
+#audit em{color:#bd401e;font:italic 1.05em Georgia,serif}
+.bar{background:#ffbc74;text-align:center;padding:11px 16px;font-weight:700;font-size:15px}
+.wrap{width:min(1100px,90%);margin:auto;padding:62px 0}
+#audit small,cite{font:700 13px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}
+header,.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+header{align-items:center;gap:5%}
+figure{margin:0;transform:rotate(2deg);background:#20242a;border-radius:20px;overflow:hidden}
+figure img{width:100%;height:auto;display:block}
+figcaption{padding:16px;color:#fff;font-size:15px}
+#audit .cta{display:inline-block;padding:17px 20px;margin-top:16px;border-radius:12px;background:#b53b19;color:white;text-decoration:none;font-size:17px;font-weight:750;text-align:center}
+#audit .cta:hover{filter:brightness(.88)}
+.listen,.deep{background:#19252c;color:#fffaf0}
+.listen .wrap,.faq{max-width:820px}
+.wave{display:flex;align-items:center;gap:3px;height:68px;margin:32px 0}
+i{background:#ffb36b;flex:1;border-radius:4px}
+i:nth-child(-n+53){background:#9bbfbe}
+.card{padding:clamp(22px,3vw,40px);border:1px solid #d6cec1;border-radius:22px;display:flex;flex-direction:column}
+.price{font-size:46px;letter-spacing:-.04em}
+.card ul{padding-left:20px;margin:0 0 28px;flex:1}
+li{margin:10px 0}
+#audit .deep .cta{color:#19252c;background:#ffbc74}
+.note{text-align:center;font-size:15px}
+.voices{border-top:1px solid #d6cec1}
+blockquote{margin:0;font:italic 23px/1.5 Georgia,serif;padding-right:20px}
+cite{display:block;margin-top:18px}
+aside{margin-top:42px;padding:24px 32px 32px;background:#ece7da;border-radius:18px}
+details{border-top:1px solid #d6cec1;padding:20px 0}
+summary{cursor:pointer;font-weight:700}
+#fin{background:#ffdfbd;padding:22px;border-radius:12px}
+@media(max-width:780px){header,.grid{grid-template-columns:1fr;gap:24px}.wrap{padding:38px 0}figure{transform:none}#audit{font-size:17px}#audit .cta{width:100%}figcaption{font-size:13px}}
+</style>
+</BaseLayout>
