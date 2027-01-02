@@ -6,7 +6,7 @@ const photo = await getImage({src:portrait,width:1000,format:'webp',quality:85})
 ---
 <BaseLayout title="Audit bilan MAO 2026 avec Vince | Le Musicien" description="Fais écouter ta musique à Vince. Choisis un retour vidéo privé à 49 € ou un bilan individuel avec 45 minutes sur Zoom à 99 €." noindex={true} hideHeader={true} image="/images/vince-home-studio.png">
 <article id="audit">
-<div class="bar" data-status>Offre flash • Jusqu’au 1er janvier 2027 inclus à 23 h 59, heure de Paris</div>
+<div class="bar" data-status>Prolongation exceptionnelle • Jusqu’au 3 janvier 2027 à 23 h 59, heure de Paris</div>
 <header class="wrap">
 <div><small>Le Musicien &nbsp; / &nbsp; Audit bilan MAO 2026</small>
 <h1>Et si on écoutait <em>ta musique&nbsp;?</em></h1>
@@ -26,11 +26,11 @@ const photo = await getImage({src:portrait,width:1000,format:'webp',quality:85})
 <section class="wrap" id="formules"><small>Les réservations</small><h2>Sur quoi veux-tu avancer&nbsp;?</h2>
 <p id="fin" hidden>Les réservations sont closes. Si tu as déjà ta place, envoie-moi ta musique à <a href="mailto:vincent@lemusicien.fr">vincent@lemusicien.fr</a>.</p>
 <div class="grid">
-<div class="card"><small>01 &nbsp; / &nbsp; 5 places</small><h3>Audit Production</h3><b class="price">49 €</b>
+<div class="card"><small>01 &nbsp; / &nbsp; 2 places</small><h3>Audit Production</h3><b class="price">49 €</b>
 <p>« J’ai un morceau en tête et j’aimerais savoir quoi retoucher. »</p>
 <ul><li>J’écoute <strong>un titre</strong>, même en cours de route.</li><li>Je relève les passages clés, de l’arrangement au mix, avec des pistes à tester dans ta session.</li><li>Tu reçois une <strong>vidéo privée de 15 à 20 minutes</strong> sous 7 jours environ après réception de tes éléments.</li></ul>
 <a class="cta" data-buy href="https://productionmusicale.systeme.io/22f5be5a">Je réserve mon retour vidéo • 49 €</a></div>
-<div class="card deep"><small>02 &nbsp; / &nbsp; 5 places</small><h3>Audit 360°</h3><b class="price">99 €</b>
+<div class="card deep"><small>02 &nbsp; / &nbsp; 2 places</small><h3>Audit 360°</h3><b class="price">99 €</b>
 <p>« Je retrouve les mêmes problèmes d’un titre à l’autre. Comment progresser cette année ? »</p>
 <ul><li>Tu réponds à un court questionnaire et tu m’envoies <strong>une ou deux prods</strong>.</li><li>J’analyse tes titres, tes acquis et ta façon de travailler.</li><li>On fait le bilan ensemble pendant <strong>45 minutes sur Zoom en janvier</strong>. Tu repars avec ta feuille de route pour 2027.</li></ul>
 <a class="cta" data-buy href="https://productionmusicale.systeme.io/12943f10">Je réserve mon bilan • 99 €</a></div></div>
@@ -47,12 +47,12 @@ const photo = await getImage({src:portrait,width:1000,format:'webp',quality:85})
 <details><summary>Comment t’envoyer ma musique ?</summary><p>Après ta commande, envoie un lien privé vers un MP3 ou un WAV à vincent@lemusicien.fr. Vérifie que je peux l’ouvrir et indique-moi ce que tu veux obtenir, avec le minutage du passage qui te pose problème.</p></details>
 <details><summary>Mon titre doit être terminé ?</summary><p>Une démo convient très bien. Dis-moi simplement ce qui est provisoire. Ça m’évitera de passer cinq minutes sur la voix témoin que tu comptes jeter demain matin 😉</p></details>
 <details><summary>Comment se passe le 360° ?</summary><p>Après le questionnaire et l’écoute, on convient par e-mail d’un créneau en janvier 2027. Le retour se fait en direct sur Zoom. On choisit ensemble les priorités de ta feuille de route. La vidéo privée est propre à l’Audit Production.</p></details>
-<details><summary>Jusqu’à quand puis-je réserver ?</summary><p>Jusqu’au vendredi 1er janvier 2027 à 23 h 59, heure de Paris, dans la limite des places disponibles. C’est la date de réservation qui compte.</p></details>
+<details><summary>Jusqu’à quand puis-je réserver ?</summary><p>Jusqu’au dimanche 3 janvier 2027 à 23 h 59, heure de Paris, dans la limite des places disponibles. C’est la date de réservation qui compte.</p></details>
 <a class="cta" href="#formules">Revoir les deux formules ↑</a></section>
 </article>
 <script is:inline>
 (function(){
-const end=Date.parse('2027-01-02T00:00:00+01:00');
+const end=Date.parse('2027-01-04T00:00:00+01:00');
 function check(){
 if(Date.now()<end)return;
 document.querySelectorAll('#audit [data-buy],#audit .note,#audit .cta').forEach(el=>el.remove());
